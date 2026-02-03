@@ -1,0 +1,35 @@
+# Mistral Vibe CLI Configuration for n8n MCP Server
+# This configuration enables AI-powered n8n workflow management through Mistral Vibe
+
+[general]
+# You can configure general Vibe settings here
+# model = "codestral-latest"  # Uncomment to use specific model
+
+# n8n MCP Server Configuration
+[[mcp_servers]]
+name = "n8n"
+transport = "stdio"
+command = "npx"
+args = ["n8n-mcp"]
+
+# Optional: Configure environment variables for the n8n MCP server
+# Uncomment and configure as needed for your n8n instance
+[mcp_servers.env]
+# MCP_MODE = "stdio"  # Already set by default for stdio transport
+# LOG_LEVEL = "error"  # Reduces console output
+# DISABLE_CONSOLE_OUTPUT = "true"  # Prevents JSON parsing errors
+
+# Optional: Connect to your n8n instance API (for direct workflow management)
+# Uncomment and set these to connect to your n8n instance:
+# N8N_API_URL = "http://localhost:5678"  # Your n8n instance URL
+# N8N_API_KEY = "your-api-key-here"  # Your n8n API key
+
+# For Docker users with local n8n:
+# N8N_API_URL = "http://host.docker.internal:5678"
+
+# Alternative: Use the hosted n8n-mcp service (100 free calls/day)
+# [[mcp_servers]]
+# name = "n8n_hosted"
+# transport = "http"
+# url = "https://dashboard.n8n-mcp.com"  # Check actual hosted API endpoint
+# headers = { "Authorization" = "Bearer YOUR_API_KEY_HERE" }
